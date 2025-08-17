@@ -7,7 +7,7 @@ import 'package:u_shop/screens/cart_screen.dart';
 import 'package:u_shop/screens/place_order_screen.dart';
 import 'package:u_shop/screens/product_detail_screen.dart';
 import 'package:u_shop/screens/product_overview_screen.dart';
-import 'package:u_shop/widgets/badge.dart';
+import 'package:u_shop/widgets/badge.dart' as custom_badge;
 import 'package:u_shop/widgets/drawer_menu.dart';
 
 void main() => runApp(MyApp());
@@ -64,7 +64,7 @@ class MyHomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         actions: <Widget>[
-          Badge(
+          custom_badge.Badge(
             child: IconButton(
               icon: Icon(Icons.shopping_cart),
               onPressed: () {

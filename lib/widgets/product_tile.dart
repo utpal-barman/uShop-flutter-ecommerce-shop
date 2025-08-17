@@ -31,7 +31,7 @@ class ProductTile extends StatelessWidget {
             leading: IconButton(
               icon: Icon(
                   product.isFavourite ? Icons.favorite : Icons.favorite_border),
-              color: Theme.of(context).accentColor,
+              color: Theme.of(context).colorScheme.secondary,
               onPressed: () {
                 //toggle here
                 product.toggleFavorite();
