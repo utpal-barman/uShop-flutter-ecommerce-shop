@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:u_shop/providers/cart.dart';
+import 'package:u_shop/providers/orders.dart';
 import 'package:u_shop/providers/products.dart';
 import 'package:u_shop/screens/cart_screen.dart';
 import 'package:u_shop/screens/place_order_screen.dart';
@@ -17,18 +18,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(
-          value: Products(),
-        ),
-        ChangeNotifierProvider.value(
-          value: Cart(),
-        ),
+        ChangeNotifierProvider(create: (ctx) => Products()),
+        ChangeNotifierProvider(create: (ctx) => Cart()),
+        ChangeNotifierProvider(create: (ctx) => Orders()),
       ],
       child: MaterialApp(
         title: 'UShop',
         theme: ThemeData(
           primarySwatch: Colors.cyan,
-          accentColor: Colors.deepOrange,
+          colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.cyan)
+              .copyWith(secondary: Colors.deepOrange),
           appBarTheme: AppBarTheme(
             color: Colors.white,
             elevation: 0,
@@ -54,9 +53,9 @@ enum PopupValue {
 }
 
 class MyHomePage extends StatelessWidget {
-  MyHomePage({Key key, this.title}) : super(key: key);
+  MyHomePage({Key? key, this.title}) : super(key: key);
 
-  final String title;
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
