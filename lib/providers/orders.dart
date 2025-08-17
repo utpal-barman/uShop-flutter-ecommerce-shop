@@ -15,14 +15,14 @@ class OrderItem {
   });
 }
 
-class Oders with ChangeNotifier {
+class Orders with ChangeNotifier {
   List<OrderItem> _orders = [];
 
   List<OrderItem> get orders {
     return [..._orders];
   }
 
-  void addOder(List<CartItem> cartProducts, double total) {
+  void addOrder(List<CartItem> cartProducts, double total) {
     _orders.add(OrderItem(
       amount: total,
       datetime: DateTime.now(),

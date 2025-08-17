@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:u_shop/providers/cart.dart';
+import 'package:u_shop/providers/orders.dart';
 import 'package:u_shop/providers/products.dart';
 import 'package:u_shop/screens/cart_screen.dart';
 import 'package:u_shop/screens/place_order_screen.dart';
@@ -22,6 +23,9 @@ class MyApp extends StatelessWidget {
         ),
         ChangeNotifierProvider.value(
           value: Cart(),
+        ),
+        ChangeNotifierProvider.value(
+          value: Orders(),
         ),
       ],
       child: MaterialApp(
