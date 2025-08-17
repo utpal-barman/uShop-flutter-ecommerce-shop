@@ -94,7 +94,7 @@ class MyHomePage extends StatelessWidget {
             ],
           ),
         ],
-        title: Text(title),
+        title: Text(title ?? 'UShop'),
         centerTitle: true,
       ),
       body: ProductOverviewScreen(),
