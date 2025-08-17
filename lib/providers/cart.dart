@@ -7,10 +7,10 @@ class CartItem {
   final double price;
 
   CartItem({
-    @required this.id,
-    @required this.title,
-    @required this.quantity,
-    @required this.price,
+    required this.id,
+    required this.title,
+    required this.quantity,
+    required this.price,
   });
 }
 
@@ -48,7 +48,7 @@ class Cart with ChangeNotifier {
       _items.putIfAbsent(
           id,
           () => CartItem(
-                id: DateTime.now().toString(),
+                id: id,
                 price: price,
                 quantity: 1,
                 title: title,
@@ -60,6 +60,11 @@ class Cart with ChangeNotifier {
 
   void removeItem(String id) {
     _items.remove(id);
+    notifyListeners();
+  }
+
+  void clear() {
+    _items = {};
     notifyListeners();
   }
 }

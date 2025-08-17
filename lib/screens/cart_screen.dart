@@ -80,8 +80,10 @@ class CartScreen extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(8.0),
             width: double.infinity,
-            child: RaisedButton(
-              color: Theme.of(context).accentColor,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.secondary,
+              ),
               child: Text(
                 "ORDER NOW",
                 style: TextStyle(color: Colors.white),

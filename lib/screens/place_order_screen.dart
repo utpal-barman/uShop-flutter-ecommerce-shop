@@ -50,11 +50,11 @@ class PlaceOrderScreen extends StatelessWidget {
                             "\$${cart.items.values.toList()[index].price}"),
                       )),
                     ),
-                    title: Text("\${cart.items.values.toList()[index].title}"),
+                    title: Text("${cart.items.values.toList()[index].title}"),
                     subtitle: Text(
                         "Total: \$${(cart.items.values.toList()[index].price * cart.items.values.toList()[index].quantity).toStringAsFixed(2)}"),
                     trailing:
-                        Text("\${cart.items.values.toList()[index].quantity} x"),
+                        Text("${cart.items.values.toList()[index].quantity} x"),
                   ),
                 );
               },
@@ -64,8 +64,10 @@ class PlaceOrderScreen extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(8.0),
             width: double.infinity,
-            child: RaisedButton(
-              color: Theme.of(context).accentColor,
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.secondary,
+              ),
               child: Text(
                 "PLACE ORDER",
                 style: TextStyle(color: Colors.white),

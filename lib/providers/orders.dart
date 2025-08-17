@@ -8,10 +8,10 @@ class OrderItem {
   final DateTime datetime;
 
   OrderItem({
-    @required this.id,
-    @required this.amount,
-    @required this.orderedProducts,
-    @required this.datetime,
+    required this.id,
+    required this.amount,
+    required this.orderedProducts,
+    required this.datetime,
   });
 }
 

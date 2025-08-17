@@ -18,21 +18,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider.value(
-          value: Products(),
-        ),
-        ChangeNotifierProvider.value(
-          value: Cart(),
-        ),
-        ChangeNotifierProvider.value(
-          value: Orders(),
-        ),
+        ChangeNotifierProvider(create: (ctx) => Products()),
+        ChangeNotifierProvider(create: (ctx) => Cart()),
+        ChangeNotifierProvider(create: (ctx) => Orders()),
       ],
       child: MaterialApp(
         title: 'UShop',
         theme: ThemeData(
           primarySwatch: Colors.cyan,
-          accentColor: Colors.deepOrange,
+          colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.cyan)
+              .copyWith(secondary: Colors.deepOrange),
           appBarTheme: AppBarTheme(
             color: Colors.white,
             elevation: 0,
@@ -58,9 +53,9 @@ enum PopupValue {
 }
 
 class MyHomePage extends StatelessWidget {
-  MyHomePage({Key key, this.title}) : super(key: key);
+  MyHomePage({Key? key, this.title}) : super(key: key);
 
-  final String title;
+  final String? title;
 
   @override
   Widget build(BuildContext context) {
